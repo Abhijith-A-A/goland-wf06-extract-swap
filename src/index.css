@@ -1,0 +1,270 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: "Rubik", "Heebo", system-ui, sans-serif;
+  --font-body: "Heebo", "Rubik", system-ui, sans-serif;
+  --font-script: "Playpen Sans Hebrew", "Rubik", cursive;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-lodge-stone: #f4ece0;
+  --color-lodge-cedar-wash: #e8dcc8;
+  --color-lodge-parchment: #fbf6ee;
+  --color-lodge-basalt: #201b17;
+  --color-lodge-basalt-soft: #2c241e;
+  --color-lodge-walnut: #3b281b;
+  --color-lodge-cedar: #6b4423;
+  --color-lodge-amber: #c98229;
+  --color-lodge-amber-glow: #e8ae54;
+  --color-lodge-olive: #35502f;
+  --color-lodge-olive-mid: #4e6e43;
+  --color-lodge-terracotta: #9d4e34;
+  --color-vr-blue: #4a9be8;
+  --color-vr-violet: #7b5ad6;
+  --color-tag-green: #38c86a;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 6px);
+  --radius-2xl: calc(var(--radius) + 14px);
+}
+
+:root {
+  --radius: 1rem;
+  --background: #f4ece0;
+  --foreground: #231c17;
+  --card: #fbf6ee;
+  --card-foreground: #231c17;
+  --popover: #fbf6ee;
+  --popover-foreground: #231c17;
+  --primary: #35502f;
+  --primary-foreground: #fbf6ee;
+  --secondary: #e8dcc8;
+  --secondary-foreground: #2d231b;
+  --muted: #ebe1d0;
+  --muted-foreground: #5c4d40;
+  --accent: #c98229;
+  --accent-foreground: #1d1610;
+  --destructive: #a13524;
+  --destructive-foreground: #fbf6ee;
+  --border: #d5c5ad;
+  --input: #cbb99e;
+  --ring: #c98229;
+
+  /* Emil Kowalski calibrated motion tokens */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  /* Layered physical mountain-lodge shadows */
+  --shadow-lodge-sm: 0 4px 12px -4px rgba(32, 27, 23, 0.16), 0 1px 0 rgba(255, 250, 240, 0.65) inset;
+  --shadow-lodge-md: 0 16px 36px -14px rgba(32, 27, 23, 0.24), 0 1px 0 rgba(255, 250, 240, 0.72) inset;
+  --shadow-lodge-lg: 0 28px 64px -20px rgba(32, 27, 23, 0.34), 0 2px 0 rgba(232, 174, 84, 0.2) inset;
+  --shadow-timber-frame: 0 24px 50px -18px rgba(24, 19, 15, 0.42), 0 0 0 1px rgba(107, 68, 35, 0.24);
+}
+
+html {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body);
+  scroll-behavior: auto;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  min-height: 100svh;
+  background-color: var(--background);
+  color: var(--foreground);
+  overflow-x: clip;
+  position: relative;
+}
+
+/* Subtle handmade timber/stone grain veil */
+.lodge-grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  opacity: 0.028;
+  background-image: radial-gradient(rgba(59, 40, 27, 0.8) 0.6px, transparent 0.6px);
+  background-size: 3px 3px;
+}
+
+/* Subtle cedar plank texture for dark basalt bands */
+.basalt-surface {
+  background-color: #201b17;
+  background-image:
+    radial-gradient(ellipse 85% 60% at 50% 0%, rgba(201, 130, 41, 0.14), transparent 62%),
+    radial-gradient(ellipse 70% 55% at 12% 100%, rgba(53, 80, 47, 0.18), transparent 60%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 240, 215, 0.014) 0px,
+      rgba(255, 240, 215, 0.014) 1px,
+      transparent 1px,
+      transparent 68px
+    );
+}
+
+.timber-frame {
+  border-radius: 1.5rem;
+  padding: 10px;
+  background: linear-gradient(155deg, #6e4a2b 0%, #3d2a1b 52%, #291d14 100%);
+  box-shadow: var(--shadow-timber-frame);
+}
+
+.timber-frame-light {
+  border-radius: 1.5rem;
+  padding: 8px;
+  background: linear-gradient(160deg, #fffaf2 0%, #eadcca 100%);
+  box-shadow: var(--shadow-lodge-md);
+  border: 1px solid rgba(107, 68, 35, 0.16);
+}
+
+.photo-vignette {
+  position: relative;
+  overflow: clip;
+}
+.photo-vignette::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 45%, transparent 56%, rgba(24, 18, 12, 0.34) 100%);
+}
+
+/* Tactile press detent on all pressable lodge buttons */
+.press-detent {
+  transition: transform 150ms var(--ease-out), background-color 180ms ease, color 180ms ease, opacity 180ms ease, border-color 180ms ease;
+}
+.press-detent:active {
+  transform: scale(0.97);
+}
+@media (hover: hover) and (pointer: fine) {
+  .press-detent:hover {
+    transform: translateY(-1px);
+  }
+  .press-detent:active {
+    transform: scale(0.97) translateY(0);
+  }
+}
+
+/* Magic UI shimmer keyframe */
+@keyframes shimmer-slide {
+  to {
+    transform: translate(calc(100cqw - 100%), 0);
+  }
+}
+@keyframes spin-around {
+  0% {
+    transform: translateZ(0) rotate(0);
+  }
+  15%,
+  35% {
+    transform: translateZ(0) rotate(90deg);
+  }
+  65%,
+  85% {
+    transform: translateZ(0) rotate(270deg);
+  }
+  100% {
+    transform: translateZ(0) rotate(360deg);
+  }
+}
+@keyframes border-beam {
+  100% {
+    offset-distance: 100%;
+  }
+}
+@keyframes hero-progress-scroll {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Native CSS scroll-driven progress bar (animation-timeline AFTER shorthand!) */
+.scroll-amber-rail {
+  transform-origin: left center;
+  transform: scaleX(0);
+  animation: hero-progress-scroll linear both;
+  animation-timeline: scroll(root);
+}
+[dir="rtl"] .scroll-amber-rail {
+  transform-origin: right center;
+}
+
+/* Font helpers */
+.font-display {
+  font-family: var(--font-display);
+}
+.font-script {
+  font-family: var(--font-script);
+}
+
+/* Safe tabular nums on prices */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hide scrollbars cleanly inside horizontal mobile reels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Smooth focus visibility */
+:focus-visible {
+  outline: 2.5px solid #c98229;
+  outline-offset: 2px;
+}
+
+/* Reduced motion end-states everywhere */
+@media (prefers-reduced-motion: reduce) {
+  .scroll-amber-rail {
+    animation: none;
+    transform: scaleX(0);
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Clean touch targets */
+@media (max-width: 767px) {
+  .mobile-tap-safe {
+    min-height: 48px;
+    min-width: 48px;
+  }
+}
